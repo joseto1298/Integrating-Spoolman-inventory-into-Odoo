@@ -1,0 +1,25 @@
+{
+    'name': 'Integrating Spoolman inventory into Odoo',
+    'version': '19.0.1.0.0',
+    'category': 'Inventory',
+    'summary': 'Integración de Spoolman con Odoo para gestionar bobinas reales, sincronizar pesos.',
+    'author': 'Jose Tomas Milla',
+    'depends': [
+        'stock',
+        'product',
+        'uom',
+        'sale',
+        'mrp',
+    ],
+    'data': [
+        'views/res_config_settings_views.xml',
+        'views/product_template_views.xml',
+        'views/res_partner_views.xml',
+        "data/ir_cron.xml",
+    ],
+    'installable': True,
+    'application': True,
+    'license': 'LGPL-3',
+    'post_init_hook': 'post_init_hook',
+    'web_icon': 'spoolman_integration,static/description/icon.png',
+}

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_inherit_spoolman" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.spoolman</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="25"/>
+        <field name="inherit_id" ref="stock.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app string="Spoolman" name="spoolman_integration">
+                    <block title="Conexión Spoolman">
+                        <setting string="Configuración de API">
+                            <div class="content-group">
+                                <div class="mt16">
+                                    <field name="spoolman_url"
+                                        placeholder="http://localhost:8000"/>
+                                </div>
+                            </div>
+                        </setting>
+                    </block>
+                    <block title="Sincronización">
+                        <setting string="Intervalo de sincronización"
+                                help="Frecuencia con la que se sincronizan las bobinas">
+                            <div class="content-group">
+                                <field name="spoolman_sync_interval"/>
+                                <span class="text-muted ms-2">minutos</span>
+                            </div>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+</odoo>
